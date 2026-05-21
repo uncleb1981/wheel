@@ -25,7 +25,6 @@
             align-items: center;
             padding: 32px 16px 40px;
         }
-
         .screen.hidden { display: none; }
 
         /* ── SHARED HEADER ── */
@@ -38,7 +37,6 @@
             margin-bottom: 6px;
             text-align: center;
         }
-
         h1 {
             font-size: 28px;
             font-weight: normal;
@@ -46,7 +44,6 @@
             color: #2A1020;
             text-align: center;
         }
-
         .tagline {
             font-size: 12px;
             color: #C098A8;
@@ -58,7 +55,7 @@
         }
 
         /* ── CATEGORY SCREEN ── */
-        #categoryScreen header { margin-bottom: 28px; }
+        #categoryScreen header { margin-bottom: 24px; }
 
         .category-grid {
             display: grid;
@@ -68,54 +65,65 @@
             max-width: 380px;
         }
 
+        /* ── FOOD CARDS WITH PHOTOS ── */
         .food-card {
-            background: #F7EBF2;
-            border: 1.5px solid #EAD0DC;
-            border-radius: 12px;
-            padding: 24px 12px 18px;
+            position: relative;
+            overflow: hidden;
+            border-radius: 16px;
+            height: 148px;
             display: flex;
             flex-direction: column;
             align-items: center;
+            justify-content: flex-end;
             cursor: pointer;
-            transition: border-color 0.2s, transform 0.15s, background 0.2s, box-shadow 0.2s;
+            transition: transform 0.22s, box-shadow 0.22s;
             -webkit-tap-highlight-color: transparent;
             user-select: none;
+            background: #2A1020;
+            box-shadow: 0 3px 14px rgba(0,0,0,0.18);
         }
-
         .food-card:hover {
-            border-color: #C4688A;
-            background: #F0D4E4;
-            box-shadow: 0 2px 12px rgba(196,104,138,0.12);
+            transform: scale(1.04);
+            box-shadow: 0 10px 28px rgba(196,104,138,0.32);
         }
-
-        .food-card:active {
-            border-color: #C4688A;
-            transform: scale(0.96);
-        }
-
+        .food-card:active { transform: scale(0.96); }
         .food-card:last-child:nth-child(odd) {
             grid-column: 1 / -1;
             width: calc(50% - 6px);
         }
-
-        .food-emoji {
-            font-size: 48px;
-            line-height: 1;
-            margin-bottom: 12px;
+        .food-card-bg {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
         }
-
+        .food-card:hover .food-card-bg { transform: scale(1.09); }
+        .food-card-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(42,16,32,0.90) 0%, rgba(0,0,0,0.08) 60%);
+        }
+        .food-card-content {
+            position: relative;
+            z-index: 2;
+            padding: 0 10px 14px;
+            text-align: center;
+            width: 100%;
+        }
         .food-name {
-            font-size: 13px;
-            color: #3A1830;
+            font-size: 14px;
+            color: #fff;
             text-align: center;
             letter-spacing: 0.3px;
             line-height: 1.3;
+            font-weight: 600;
         }
-
         .food-count {
             font-size: 10px;
-            color: #C098A8;
-            margin-top: 6px;
+            color: rgba(255,255,255,0.55);
+            margin-top: 3px;
             font-family: 'Helvetica Neue', sans-serif;
             letter-spacing: 1px;
         }
@@ -126,7 +134,6 @@
             max-width: 380px;
             margin-bottom: 6px;
         }
-
         .back-btn {
             font-size: 11px;
             letter-spacing: 1px;
@@ -136,7 +143,6 @@
             -webkit-tap-highlight-color: transparent;
             user-select: none;
         }
-
         .back-btn:hover { color: #C4688A; }
 
         #wheelScreen header { margin-bottom: 16px; }
@@ -162,48 +168,52 @@
 
         .pointer {
             position: absolute;
-            top: -14px; left: 50%;
+            top: -16px; left: 50%;
             transform: translateX(-50%);
             width: 0; height: 0;
-            border-left: 12px solid transparent;
-            border-right: 12px solid transparent;
-            border-top: 24px solid #C4688A;
+            border-left: 13px solid transparent;
+            border-right: 13px solid transparent;
+            border-top: 26px solid #C4688A;
             z-index: 10;
-            filter: drop-shadow(0 2px 5px rgba(196,104,138,0.45));
+            filter: drop-shadow(0 3px 6px rgba(196,104,138,0.55));
         }
 
-        canvas {
+        #wheel {
             display: block;
             border-radius: 50%;
             box-shadow:
-                0 0 0 3px #C4688A,
-                0 4px 24px rgba(0,0,0,0.10),
-                0 1px 4px rgba(0,0,0,0.08);
+                0 0 0 5px #C4688A,
+                0 0 0 10px rgba(196,104,138,0.25),
+                0 0 0 11px rgba(196,104,138,0.08),
+                0 10px 40px rgba(0,0,0,0.18);
         }
 
         .center-btn {
             position: absolute;
             top: 50%; left: 50%;
             transform: translate(-50%, -50%);
-            width: 56px; height: 56px;
+            width: 66px; height: 66px;
             background: #FDF6F8;
-            border: 2px solid #C4688A;
+            border: 2.5px solid #C4688A;
             border-radius: 50%;
             display: flex;
             align-items: center;
             justify-content: center;
             cursor: pointer;
             z-index: 10;
-            transition: transform 0.15s, background 0.2s;
             -webkit-tap-highlight-color: transparent;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.10);
+            box-shadow: 0 3px 14px rgba(196,104,138,0.30);
+            animation: pulseGlow 2s ease-in-out infinite;
         }
-
+        @keyframes pulseGlow {
+            0%, 100% { box-shadow: 0 3px 14px rgba(196,104,138,0.30); }
+            50%       { box-shadow: 0 4px 28px rgba(196,104,138,0.65); }
+        }
         .center-btn:active {
-            transform: translate(-50%, -50%) scale(0.93);
-            background: #F7EBF2;
+            animation: none;
+            transform: translate(-50%, -50%) scale(0.90);
+            background: #F0D4E4;
         }
-
         .center-btn span {
             font-size: 9px;
             letter-spacing: 2px;
@@ -214,154 +224,12 @@
             user-select: none;
         }
 
-        /* ── RESULT PANEL ── */
-        .result-panel {
-            width: 100%;
-            max-width: 380px;
-            margin-top: 20px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-        }
-
-        .photo-card {
-            width: 100%;
-            height: 180px;
-            border-radius: 12px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 70px;
-            overflow: hidden;
-            position: relative;
-            opacity: 0;
-            transform: translateY(12px);
-            transition: opacity 0.45s, transform 0.45s;
-            border: 1.5px solid #EAD0DC;
-            box-shadow: 0 2px 12px rgba(0,0,0,0.07);
-        }
-
-        .photo-card.show { opacity: 1; transform: translateY(0); }
-
-        .photo-card img {
-            width: 100%; height: 100%;
-            object-fit: cover;
-            position: absolute; inset: 0;
-        }
-
-        .photo-card-overlay {
-            position: absolute; inset: 0;
-            background: linear-gradient(to top, rgba(0,0,0,0.25) 0%, transparent 50%);
-        }
-
-        .result-label {
-            font-size: 10px;
-            letter-spacing: 3px;
-            color: #C098A8;
-            text-transform: uppercase;
-            font-family: 'Helvetica Neue', sans-serif;
-            margin: 14px 0 6px;
-            opacity: 0;
-            transition: opacity 0.4s 0.1s;
-        }
-
-        .result-label.show { opacity: 1; }
-
-        .result-name {
-            font-size: 26px;
-            color: #2A1020;
-            text-align: center;
-            opacity: 0;
-            transform: translateY(8px);
-            transition: opacity 0.4s 0.15s, transform 0.4s 0.15s;
-        }
-
-        .result-name.show { opacity: 1; transform: translateY(0); }
-
-        .result-desc {
-            font-size: 13px;
-            color: #8A6878;
-            margin-top: 5px;
-            font-style: italic;
-            text-align: center;
-            opacity: 0;
-            transition: opacity 0.4s 0.25s;
-        }
-
-        .result-desc.show { opacity: 1; }
-
-        .result-quote {
-            font-size: 11.5px;
-            color: #A07888;
-            font-style: italic;
-            text-align: center;
-            margin-top: 10px;
-            padding: 8px 14px;
-            background: #F0D4E4;
-            border-radius: 8px;
-            line-height: 1.55;
-            opacity: 0;
-            transition: opacity 0.4s 0.3s;
-        }
-
-        .result-quote.show { opacity: 1; }
-
-        .result-address {
-            display: flex;
-            align-items: flex-start;
-            gap: 5px;
-            margin-top: 12px;
-            opacity: 0;
-            transition: opacity 0.4s 0.3s;
-        }
-
-        .result-address.show { opacity: 1; }
-
-        .pin-icon { font-size: 14px; flex-shrink: 0; margin-top: 1px; }
-
-        .result-address a {
-            font-size: 12px;
-            color: #C4688A;
-            font-family: 'Helvetica Neue', sans-serif;
-            text-decoration: none;
-            text-align: center;
-            line-height: 1.4;
-        }
-
-        .result-address a:hover { text-decoration: underline; }
-
-        .spin-again {
-            margin-top: 20px;
-            padding: 12px 32px;
-            background: transparent;
-            border: 1.5px solid #E2C8D6;
-            color: #8A6878;
-            font-size: 10px;
-            letter-spacing: 2px;
-            text-transform: uppercase;
-            font-family: 'Helvetica Neue', sans-serif;
-            cursor: pointer;
-            border-radius: 3px;
-            opacity: 0;
-            transition: opacity 0.4s 0.35s, background 0.2s, color 0.2s, border-color 0.2s;
-            -webkit-tap-highlight-color: transparent;
-        }
-
-        .spin-again.show { opacity: 1; }
-
-        .spin-again:hover, .spin-again:active {
-            background: #F7EBF2;
-            color: #C4688A;
-            border-color: #C4688A;
-        }
-
         /* ── FOOTER ── */
         footer {
             margin-top: auto;
             padding-top: 28px;
             text-align: center;
         }
-
         footer a {
             font-size: 10px;
             letter-spacing: 2px;
@@ -370,8 +238,167 @@
             text-transform: uppercase;
             font-family: 'Helvetica Neue', sans-serif;
         }
-
         footer a:hover { color: #C4688A; }
+
+        /* ── MODAL OVERLAY ── */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,1);
+            z-index: 200;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        .modal-overlay.hidden { display: none; }
+
+        .modal-card {
+            background: #fff;
+            border-radius: 24px;
+            max-width: 380px;
+            width: 100%;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: 0 28px 70px rgba(0,0,0,0.50);
+            animation: popIn 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        @keyframes popIn {
+            from { transform: scale(0.60) translateY(40px); opacity: 0; }
+            to   { transform: scale(1)    translateY(0);    opacity: 1; }
+        }
+
+        /* confetti lives on top of everything inside the card */
+        .modal-confetti-canvas {
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            pointer-events: none;
+            z-index: 30;
+        }
+
+        .modal-banner {
+            background: linear-gradient(135deg, #E8294A 0%, #C4527A 50%, #9B27AF 100%);
+            color: #fff;
+            padding: 16px 20px 14px;
+            font-size: 11px;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            font-family: 'Helvetica Neue', sans-serif;
+            font-weight: 800;
+        }
+
+        .modal-body {
+            padding: 20px 22px 28px;
+        }
+        .modal-label {
+            font-size: 10px;
+            letter-spacing: 3px;
+            color: #C098A8;
+            text-transform: uppercase;
+            font-family: 'Helvetica Neue', sans-serif;
+            margin-bottom: 6px;
+        }
+        .modal-name {
+            font-size: 27px;
+            color: #2A1020;
+            line-height: 1.15;
+        }
+        .modal-desc {
+            font-size: 13px;
+            color: #8A6878;
+            margin-top: 6px;
+            font-style: italic;
+        }
+        .modal-quote {
+            font-size: 12px;
+            color: #A07888;
+            font-style: italic;
+            margin-top: 14px;
+            padding: 11px 14px;
+            background: #FDF2F6;
+            border-radius: 10px;
+            line-height: 1.6;
+            text-align: left;
+            border-left: 3px solid #C4688A;
+        }
+        .modal-address {
+            display: flex;
+            align-items: flex-start;
+            justify-content: center;
+            gap: 5px;
+            margin-top: 14px;
+        }
+        .modal-address a {
+            font-size: 12px;
+            color: #C4688A;
+            font-family: 'Helvetica Neue', sans-serif;
+            text-decoration: none;
+            line-height: 1.4;
+        }
+        .modal-address a:hover { text-decoration: underline; }
+
+        .modal-go-btn {
+            display: block;
+            width: 100%;
+            margin-top: 16px;
+            padding: 15px;
+            background: linear-gradient(135deg, #E8294A, #C4527A);
+            color: #fff;
+            font-size: 11px;
+            letter-spacing: 2.5px;
+            text-transform: uppercase;
+            font-family: 'Helvetica Neue', sans-serif;
+            font-weight: 700;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            text-decoration: none;
+            transition: opacity 0.2s, transform 0.15s;
+            box-shadow: 0 6px 20px rgba(232,41,74,0.38);
+        }
+        .modal-go-btn:hover { opacity: 0.88; }
+        .modal-go-btn:active { transform: scale(0.97); }
+
+        .modal-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 10px;
+        }
+        .modal-spin-again {
+            flex: 1;
+            padding: 13px;
+            background: transparent;
+            border: 1.5px solid #EAD0DC;
+            color: #8A6878;
+            font-size: 10px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            font-family: 'Helvetica Neue', sans-serif;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: background 0.2s, border-color 0.2s, color 0.2s;
+        }
+        .modal-spin-again:hover {
+            background: #FDF2F6;
+            border-color: #C4688A;
+            color: #C4688A;
+        }
+        .modal-close-btn {
+            width: 46px; height: 46px;
+            background: #F7EBF2;
+            border: none;
+            border-radius: 10px;
+            color: #8A6878;
+            font-size: 18px;
+            cursor: pointer;
+            flex-shrink: 0;
+            transition: background 0.2s, color 0.2s;
+        }
+        .modal-close-btn:hover { background: #F0D4E4; color: #C4688A; }
     </style>
 </head>
 <body>
@@ -406,21 +433,32 @@
             <div class="center-btn" id="spinBtn"><span>Spin</span></div>
         </div>
     </div>
-    <div class="result-panel" id="resultPanel">
-        <div class="photo-card" id="photoCard"></div>
-        <div class="result-label"   id="resultLabel">Tonight, you're going to</div>
-        <div class="result-name"    id="resultName"></div>
-        <div class="result-desc"    id="resultDesc"></div>
-        <div class="result-quote"   id="resultQuote"></div>
-        <div class="result-address" id="resultAddress">
-            <span class="pin-icon">📍</span>
-            <a id="addressLink" href="#" target="_blank"></a>
-        </div>
-        <button class="spin-again" id="spinAgain">Spin Again</button>
-    </div>
     <footer>
         <a href="https://instagram.com/bentonville_bites" target="_blank">Follow on Instagram</a>
     </footer>
+</div>
+
+<!-- ── MODAL: RESULT POPUP ── -->
+<div class="modal-overlay hidden" id="resultModal">
+    <div class="modal-card" id="modalCard">
+        <canvas class="modal-confetti-canvas" id="confettiCanvas"></canvas>
+        <div class="modal-banner">🎉 &nbsp; Tonight's Pick! &nbsp; 🎉</div>
+        <div class="modal-body">
+            <div class="modal-label">You're going to</div>
+            <div class="modal-name"  id="modalName"></div>
+            <div class="modal-desc"  id="modalDesc"></div>
+            <div class="modal-quote" id="modalQuote"></div>
+            <div class="modal-address" id="modalAddress">
+                <span>📍</span>
+                <a id="modalAddressLink" href="#" target="_blank"></a>
+            </div>
+            <a class="modal-go-btn" id="modalGoBtn" href="#" target="_blank">Let's Go! →</a>
+            <div class="modal-actions">
+                <button class="modal-spin-again" id="modalSpinAgain">Spin Again</button>
+                <button class="modal-close-btn"  id="modalClose">✕</button>
+            </div>
+        </div>
+    </div>
 </div>
 
 <script>
@@ -437,11 +475,11 @@ const categories = [
         restaurants: [
             { wheel: "Table Mesa",   name: "Table Mesa",            desc: "Nuevo Latino flavors in downtown",         quote: '"The ceviche and Latin cocktails are next level. Best date spot in BV!" — @bvfoodlover',         address: "102 NE A St, Bentonville, AR 72712",     icon: "🌮", bg: ["#D4603A","#8B2808"] },
             { wheel: "Yeyo's",       name: "Yeyo's",                desc: "Fresh Mexican with Bentonville flair",     quote: '"Fresh, made-to-order and so good. The birria is amazing!" — @nwafoodie',                     address: "300 SW A St, Bentonville, AR 72712",     icon: "🫔", bg: ["#6AAA40","#2A6008"] },
-            { wheel: "8th St Taco",  name: "8th Street Taco",       desc: "Casual tacos, fresh flavors, great price", quote: '"Legit street tacos in Bentonville — the fish taco brings me back every week." — @taconwa',    address: "800 SE 8th St, Bentonville, AR 72712",   icon: "🌮", bg: ["#D48030","#8B4400"] },
+            { wheel: "Sr. Shreddys", name: "Señor Shreddy's",        desc: "Authentic Mexican street food & tacos",    quote: '"Best street tacos in Bentonville — fresh, bold and always on point." — @nwafoodie',           address: "901 SW 14th St, Bentonville, AR 72712",  icon: "🌮", bg: ["#D48030","#8B4400"] },
             { wheel: "Tacos 4 Life", name: "Tacos 4 Life",          desc: "Every taco supports a great cause",        quote: '"Delicious tacos AND feeding kids in need? This place has my whole heart." — @bvgives',         address: "1204 SE Walton Blvd, Bentonville, AR",   icon: "❤️", bg: ["#CC4A6A","#882040"] },
             { wheel: "Fuzzy's",      name: "Fuzzy's Taco Shop",     desc: "Queso, tacos & frozen margaritas",         quote: '"Frozen margs plus queso equals a perfect NWA afternoon. Never disappoints." — @fuzzys_nwa',    address: "2001 SE Walton Blvd, Bentonville, AR",   icon: "🧀", bg: ["#D4903A","#8B5000"] },
             { wheel: "Taco Mundo",   name: "Taco Mundo",            desc: "Street-style tacos with bold salsas",      quote: '"Bold salsas and great value. NWA best-kept street taco secret." — @streettaco_nwa',           address: "Bentonville, AR 72712",                  icon: "🌶️", bg: ["#C83A20","#7A1000"] },
-            { wheel: "Havana Grll",  name: "Havana Tropical Grill",  desc: "Authentic Cuban flavors, mojitos & Latin music",  quote: '"The mojitos and Cuban food are incredible. Most fun atmosphere in Rogers!" — @cubanfood_nwa', address: "203 N 2nd St, Rogers, AR 72756",          icon: "🌴", bg: ["#5A9A30","#1A6000"] },
+            { wheel: "Havana Grill", name: "Havana Tropical Grill",  desc: "Authentic Cuban flavors, mojitos & Latin music",  quote: '"The mojitos and Cuban food are incredible. Most fun atmosphere in Rogers!" — @cubanfood_nwa', address: "203 N 2nd St, Rogers, AR 72756",          icon: "🌴", bg: ["#5A9A30","#1A6000"] },
             { wheel: "Local Lime",   name: "Local Lime",             desc: "Street tacos & handcrafted margaritas",           quote: '"Fresh street tacos and the best handcrafted margs in Rogers. Always a go-to." — @locallime_fan', address: "2103 S Promenade Blvd, Rogers, AR 72756", icon: "🍋", bg: ["#8AAA30","#3A6000"] },
             { wheel: "Casa Mexico",  name: "Casa Mexicana",          desc: "Homestyle Mexican cooking & generous portions",   quote: '"Homemade tortillas and great flavors. A real locals spot in Rogers." — @casafan_nwa',    address: "Rogers, AR 72756",                       icon: "🌮", bg: ["#B84A28","#701808"] },
             { wheel: "Flying Burr.", name: "Flying Burrito",         desc: "Arkansas staple — fresh burritos & bowls",        quote: '"Massive burritos, cold drinks, and always on point. Classic Rogers." — @nwa_eats',       address: "Rogers, AR 72756",                       icon: "🫔", bg: ["#D46030","#8A2800"] },
@@ -457,7 +495,7 @@ const categories = [
             { wheel: "The Hive",     name: "The Hive",              desc: "Farm-to-table elegance at 21c Museum Hotel",     quote: '"Every plate looks like museum art. The Hive is absolutely unforgettable." — @nwagourmet',           address: "200 NE A St, Bentonville, AR 72712", icon: "🌿", bg: ["#6A9A50","#2E5A20"] },
             { wheel: "Oven & Tap",   name: "Oven & Tap",            desc: "Artisan wood-fired pizza & craft cocktails",     quote: '"Best wood-fired pizza outside of Naples. The quality makes it feel special every time." — @bvpizza', address: "208 SW A St, Bentonville, AR 72712", icon: "🍕", bg: ["#C46030","#7A2808"] },
             { wheel: "Flyway",       name: "Flyway",                desc: "Upscale farm-to-table at Crystal Bridges",       quote: '"Dining surrounded by world-class art. The Flyway experience is unmatched in NWA." — @artandfood',  address: "Crystal Bridges Museum, Bentonville", icon: "🎨", bg: ["#4A8A6A","#184A38"] },
-            { wheel: "Kin",          name: "Kin",                   desc: "Modern Asian-American with a bold, creative menu", quote: '"Modern, elegant and incredibly creative. One of Bentonville absolute best." — @kinfan_bv',         address: "104 SE A St, Bentonville, AR 72712",  icon: "🥢", bg: ["#2A8A8A","#084848"] },
+            { wheel: "River Grille",  name: "River Grille Steakhouse", desc: "Award-winning prime steakhouse with fresh seafood", quote: '"The finest steak in Bentonville. Voted #1 steakhouse and best service in NWA." — @bvfinedining',   address: "1003 McClain Rd, Bentonville, AR 72712", icon: "🥩", bg: ["#6A2A18","#3A0808"] },
             { wheel: "Mezzaluna",    name: "Mezzaluna Pasteria",    desc: "House-made pasta & mozzarella bar in downtown BV", quote: '"The hand-rolled pasta and mozzarella bar are absolutely extraordinary. A must." — @mezzaluna_bv', address: "215 NW A St, Bentonville, AR 72712",  icon: "🍝", bg: ["#C4703A","#7A3010"] },
             { wheel: "Heirloom",     name: "Heirloom at the 1907",  desc: "Intimate 14-seat chef-driven tasting menu, Rogers", quote: '"The most memorable dining experience in NWA. Every course is a revelation." — @heirloom1907', address: "101 E Walnut St #301, Rogers, AR 72756", icon: "⭐", bg: ["#6A4A8A","#2A1858"] },
             { wheel: "Ropeswing",    name: "Ropeswing",             desc: "Upscale outdoor food & live music venue",         quote: '"Outdoor dinner with live music — Ropeswing is Bentonville at its finest." — @ropeswing_fan',     address: "500 SE A St, Bentonville, AR 72712",  icon: "🎵", bg: ["#8A6A3A","#503808"] },
@@ -471,9 +509,9 @@ const categories = [
             { wheel: "Tusk & Trot.", name: "Tusk & Trotter",        desc: "Charcuterie boards & inventive cocktails",        quote: '"The bar program here is next level. Perfect spot before dinner downtown." — @cocktailbv',      address: "110 SE A St, Bentonville, AR 72712", icon: "🥂", bg: ["#C44A30","#7A1808"] },
             { wheel: "Uptown Ktchn", name: "Uptown Kitchen & Taphouse", desc: "100+ taps & elevated pub fare in Rogers",      quote: '"Over 100 taps and incredible food. The chicken and waffles are unreal." — @uptownrogers',     address: "4204 S JB Hunt Dr, Rogers, AR 72756", icon: "🍺", bg: ["#5A6A9A","#1A2860"] },
             { wheel: "Peddlar's",    name: "Peddlar's Pub",         desc: "Cold pints, bar bites & a great neighborhood vibe", quote: '"Cold pints on the trail patio — my post-ride ritual. Never fails." — @bvbikelife',         address: "Bentonville, AR 72712",               icon: "🍺", bg: ["#5A7A9A","#1A3860"] },
-            { wheel: "Sassy's BBQ",  name: "Sassy's Red House",     desc: "Slow-smoked BBQ & Southern comfort sides",        quote: '"The slow-smoked brisket burger is incredible. Worth every single bite." — @bvbbq',           address: "Bentonville, AR 72712",              icon: "🔥", bg: ["#AA2808","#680000"] },
+            { wheel: "First Seat",    name: "The First Seat Pub & Grill", desc: "Locally-owned pub with craft beers, burgers & sports", quote: '"Bentonville\'s best pub — cold craft beers, great burgers and an unbeatable downtown vibe." — @bvpub', address: "106 SW 2nd St, Bentonville, AR 72712", icon: "🍺", bg: ["#3A5A8A","#0A2A50"] },
             { wheel: "The Hive",     name: "The Hive Bar",          desc: "Craft cocktails & bar bites at 21c Museum Hotel", quote: '"Craft cocktails in a museum hotel — the bar bites are underrated gems." — @hivebar',          address: "200 NE A St, Bentonville, AR 72712", icon: "🍹", bg: ["#6A9A50","#2E5A20"] },
-            { wheel: "AQ Chicken",   name: "AQ Chicken House",      desc: "Cold beer & legendary fried chicken since 1947",  quote: '"Cold beer and legendary fried chicken since 1947. Rogers absolute perfection." — @aq_fan',    address: "1207 N 8th St, Rogers, AR 72756",    icon: "🍗", bg: ["#C4802A","#7A4008"] },
+            { wheel: "Witching Hour",name: "The Witching Hour",     desc: "Horror-themed food trailer with Bentonville's best burgers", quote: '"The most creative burgers in Bentonville. The horror theme makes it even more fun." — @bvburger', address: "704 SW A St, Bentonville, AR 72712", icon: "🍔", bg: ["#2A1A3A","#0A0818"] },
             { wheel: "Gusano's",     name: "Gusano's Pizzeria",     desc: "Local pizza & lively bar scene in Rogers",        quote: '"Great local pizza and a lively bar scene. Rogers knows how to do it right." — @rogerseats',  address: "Rogers, AR 72756",                   icon: "🍕", bg: ["#C43020","#800808"] },
             { wheel: "Creegan's",    name: "Creegan's Irish Pub",   desc: "Classic pub burgers, cold pints & a great vibe",  quote: '"Classic pub atmosphere, cold pints and burgers done right. Loved it!" — @irishpub_nwa',     address: "Rogers, AR 72756",                   icon: "🍺", bg: ["#3A6A3A","#0E3A0E"] },
             { wheel: "Whole Hog",    name: "Whole Hog Café",        desc: "Award-winning NWA BBQ with a full bar",           quote: '"Award-winning BBQ with a full bar. The perfect Rogers evening out." — @nwabbqlover',        address: "Rogers, AR 72756",                   icon: "🔥", bg: ["#AA3A10","#680800"] },
@@ -491,7 +529,7 @@ const categories = [
             { wheel: "Flyway",       name: "Flyway",                desc: "Creative farm-to-table at Crystal Bridges",       quote: '"Seasonal creativity at its best. Dining here feels like an art installation." — @artandfood',  address: "Crystal Bridges Museum, Bentonville", icon: "🎨", bg: ["#4A8A6A","#184A38"] },
             { wheel: "Junto",        name: "Junto",                 desc: "Authentic Japanese sushi & eclectic small plates", quote: '"Eclectic decor and the freshest sushi in Bentonville. A total downtown gem." — @junto_bv',   address: "229 S Main St, Bentonville, AR 72712", icon: "🍣", bg: ["#3A6A8A","#0A2A50"] },
             { wheel: "Conifer",      name: "Conifer",               desc: "Creative gluten-free fine dining, farm-to-table", quote: '"Entirely gluten-free and absolutely stunning. The vegetable dishes are unreal." — @coniferbv',  address: "321 SE 2nd St, Bentonville, AR 72712", icon: "🌲", bg: ["#4A7A50","#1A4020"] },
-            { wheel: "Ropeswing",    name: "Ropeswing",             desc: "Eclectic outdoor food hall with rotating concepts",quote: '"Eclectic rotating concepts under the stars. Bentonville most unique dining." — @ropeswing',  address: "500 SE A St, Bentonville, AR 72712",   icon: "🎵", bg: ["#8A6A3A","#503808"] },
+            { wheel: "Preacher's",   name: "Preacher's Son",        desc: "Upscale American in a stunning historic church",  quote: '"Fine dining in a church — sounds heavenly, tastes even better. A Bentonville must." — @bvfinedining', address: "201 NW A St, Bentonville, AR 72712", icon: "🕯️", bg: ["#6A4A8A","#3A1860"] },
             { wheel: "ArkanSeoul",   name: "ArkanSeoul Korean",     desc: "Korean street food & lunchtime fried chicken",    quote: '"The fried chicken special is unbeatable. Korean food done right in Bentonville." — @arkanseoulfan', address: "1335 S Main St, Bentonville, AR 72712", icon: "🍗", bg: ["#C43A30","#7A1010"] },
         ]
     },
@@ -499,7 +537,7 @@ const categories = [
         name: "BBQ & Southern",
         emoji: "🔥",
         restaurants: [
-            { wheel: "Sassy's BBQ",  name: "Sassy's Red House",     desc: "Slow-smoked BBQ & Southern comfort sides",        quote: '"Slow-smoked perfection every single time. NWA BBQ king." — @bvbbqfan',                     address: "Bentonville, AR 72712",               icon: "🔥", bg: ["#AA2808","#680000"] },
+            { wheel: "Smokin' Joe's", name: "Smokin' Joe's Ribhouse", desc: "Award-winning pit BBQ with 25+ years of slow-smoked ribs", quote: '"25 years of award-winning BBQ — the ribs and pulled pork are as good as it gets in NWA." — @bvbbqfan', address: "2504 E Central Ave, Bentonville, AR 72712", icon: "🔥", bg: ["#AA3A10","#680800"] },
             { wheel: "Tusk & Trot.", name: "Tusk & Trotter",        desc: "Southern charcuterie & handcrafted cocktails",    quote: '"Southern charcuterie elevated to an art form. The cocktails match!" — @nwasouth',           address: "110 SE A St, Bentonville, AR 72712",  icon: "🥩", bg: ["#C44A30","#7A1808"] },
             { wheel: "Preacher's",   name: "Preacher's Son",        desc: "Upscale Southern American in a historic church",  quote: '"Upscale Southern in a stunning historic church. A bucket-list dinner." — @bvfinedining',    address: "201 NW A St, Bentonville, AR 72712",  icon: "🕯️", bg: ["#6A4A8A","#3A1860"] },
             { wheel: "Billie Gene's",name: "Billie Gene's",         desc: "Southern-style breakfast & comfort classics",     quote: '"Southern breakfast so good it will make you emotional. Get the biscuits." — @bvbrunch',     address: "204 SW A St, Bentonville, AR 72712",  icon: "🍳", bg: ["#D4905A","#8B4820"] },
@@ -516,15 +554,15 @@ const categories = [
         emoji: "🍕",
         restaurants: [
             { wheel: "Oven & Tap",   name: "Oven & Tap",            desc: "Artisan wood-fired pizza & craft cocktails",      quote: '"Best wood-fired pizza I have had outside of Naples. Seriously incredible." — @woodfiredpizza', address: "208 SW A St, Bentonville, AR 72712",  icon: "🍕", bg: ["#C46030","#7A2808"] },
-            { wheel: "US Pizza",     name: "US Pizza",              desc: "Local Arkansas pizza chain, beloved since 1983",  quote: '"A classic Arkansas pizza institution. Always reliable, always delicious." — @uspizza_nwa',    address: "2200 SE Walton Blvd, Bentonville, AR",icon: "🍕", bg: ["#C83020","#800808"] },
+            { wheel: "Hideaway",     name: "Hideaway Pizza",        desc: "Legendary pizza with a massive rooftop dining area", quote: '"Best pizza experience in NWA — the rooftop is unreal and the pizza is even better." — @pizzanwa', address: "20260 I-30, Benton, AR 72019",        icon: "🍕", bg: ["#C43020","#800808"] },
             { wheel: "Peddlar's",    name: "Peddlar's Pub",         desc: "Pub bites & shareable plates with cold beers",    quote: '"Great pub bites and shareable plates — ideal for a group night out." — @bvpub',              address: "Bentonville, AR 72712",               icon: "🍺", bg: ["#5A7A9A","#1A3860"] },
             { wheel: "The Hive",     name: "The Hive",              desc: "Small plates & flatbreads at 21c Museum Hotel",   quote: '"The flatbreads at The Hive are underrated. Small plates that make you stay." — @hivebv',      address: "200 NE A St, Bentonville, AR 72712",  icon: "🌿", bg: ["#6A9A50","#2E5A20"] },
-            { wheel: "8th St Taco",  name: "8th Street Taco",       desc: "Casual bites, tacos & fresh flavors",             quote: '"Street tacos as a shareable bite? Yes please. Order a dozen and share." — @taconwa',        address: "800 SE 8th St, Bentonville, AR 72712",icon: "🌮", bg: ["#D48030","#8B4400"] },
+            { wheel: "Sr. Shreddys", name: "Señor Shreddy's",        desc: "Fresh Mexican street food & shareable tacos",     quote: '"Fresh tacos perfect for sharing — bold flavors and great value every time." — @nwafoodie',  address: "901 SW 14th St, Bentonville, AR 72712",icon: "🌮", bg: ["#D48030","#8B4400"] },
             { wheel: "Fuzzy's",      name: "Fuzzy's Taco Shop",     desc: "Queso dip, crispy tacos & loaded nachos",         quote: '"Loaded nachos and queso dip that should not be legal. So incredibly good." — @fuzzyfan',    address: "2001 SE Walton Blvd, Bentonville, AR",icon: "🧀", bg: ["#D4903A","#8B5000"] },
             { wheel: "Gusano's",     name: "Gusano's Pizzeria",     desc: "Local Rogers pizza spot loved by the whole town",  quote: '"Local Rogers pizza done right — the garlic bread alone is worth the trip." — @gusanos_fan', address: "Rogers, AR 72756",                    icon: "🍕", bg: ["#C43020","#800808"] },
-            { wheel: "Creegan's",    name: "Creegan's Irish Pub",   desc: "Pub bites, flatbreads & shareable apps",          quote: '"Pub flatbreads and shareable apps in a great atmosphere. Rogers fave!" — @creegansnwa',     address: "Rogers, AR 72756",                    icon: "🍺", bg: ["#3A6A3A","#0E3A0E"] },
+            { wheel: "J. Brusco's",  name: "Johnny Brusco's",       desc: "NY-style hand-tossed brick-oven pizza since 2007", quote: '"Fresh hand-tossed dough, brick-oven baked. Best New York pizza experience in Bentonville." — @bvpizza', address: "700 SE Walton Blvd, Bentonville, AR 72712", icon: "🍕", bg: ["#C82A20","#800000"] },
             { wheel: "Mezzaluna",    name: "Mezzaluna Pasteria",    desc: "House-made pasta, mozzarella bar & 14 pasta options", quote: '"23 cocktails, 14 pastas — Mezzaluna is downtown Bentonville at its finest." — @mezzaluna_bv', address: "215 NW A St, Bentonville, AR 72712",  icon: "🍝", bg: ["#C4703A","#7A3010"] },
-            { wheel: "Flying Burr.", name: "Flying Burrito",        desc: "Casual burritos, bowls & loaded nachos",          quote: '"Loaded burritos and nachos made for sharing. Always a hit with the group." — @flyingburrfan',address: "Rogers, AR 72756",                    icon: "🫔", bg: ["#D46030","#8A2800"] },
+            { wheel: "Pizzeria Ruby",name: "Pizzeria Ruby",         desc: "18-inch sourdough pies, pasta & gelato, open kitchen", quote: '"The best pizza in NWA — charred sourdough crust, bold toppings and incredible house pasta." — @pizzarubyfan', address: "5519 Hackett St, Springdale, AR 72762", icon: "🍕", bg: ["#C43A20","#801010"] },
         ]
     },
     {
@@ -553,9 +591,9 @@ const categories = [
             { wheel: "BV Brewing",   name: "Bentonville Brewing",   desc: "Local craft brews on tap in a relaxed taproom",     quote: '"Local craft brews in a relaxed taproom. NWA best neighborhood bar, hands down." — @bvbrewing',       address: "901 SE 8th St, Bentonville, AR 72712",icon: "🍺", bg: ["#C48030","#7A4000"] },
             { wheel: "Lady Slipper", name: "The Lady Slipper",      desc: "Chandelier-lit cocktail lounge & contemporary art", quote: '"The most stunning bar in Bentonville. Chandelier lit, art-filled and incredible drinks." — @ladyslipper', address: "138 SW 2nd St, Bentonville, AR 72712", icon: "🍸", bg: ["#7A4A8A","#3A1858"] },
             { wheel: "Oven & Tap",   name: "Oven & Tap",            desc: "Craft cocktails & wine alongside wood-fired pizza", quote: '"The wine list and cocktails complement the wood-fired pizza perfectly." — @bvwine',                  address: "208 SW A St, Bentonville, AR 72712",  icon: "🍕", bg: ["#C46030","#7A2808"] },
-            { wheel: "Ropeswing",    name: "Ropeswing",             desc: "Outdoor cocktail bar with live music & great vibes",quote: '"Outdoor cocktail bar with live music — this is Bentonville at its absolute best." — @ropeswing_fan', address: "500 SE A St, Bentonville, AR 72712",  icon: "🎵", bg: ["#8A6A3A","#503808"] },
+            { wheel: "Undercroft",   name: "Undercroft",            desc: "Hidden cocktail bar beneath a historic 1898 church", quote: '"Tucked under Preacher\'s Son in a stunning 1898 church — the most unique bar in all of Bentonville." — @bvhiddengems', address: "201 NW A St, Bentonville, AR 72712",  icon: "🍸", bg: ["#2A1A4A","#0A0828"] },
             { wheel: "Creegan's",    name: "Creegan's Irish Pub",   desc: "Classic Irish pub — great whiskey & cold pints",   quote: '"Classic Irish whiskey selection and cold pints. The real deal in Rogers." — @creegansnwa',          address: "Rogers, AR 72756",                    icon: "🍺", bg: ["#3A6A3A","#0E3A0E"] },
-            { wheel: "Uptown Ktchn", name: "Uptown Kitchen & Taphouse", desc: "100+ taps & craft cocktails in Rogers",       quote: '"Over 100 taps and a full cocktail menu. The go-to bar night spot in Rogers." — @uptownrogers',    address: "4204 S JB Hunt Dr, Rogers, AR 72756", icon: "🍺", bg: ["#5A6A9A","#1A2860"] },
+            { wheel: "Botanical",    name: "The Botanical",         desc: "International sports bar with award-winning cocktails", quote: '"Best of NWA specialty cocktails — The Botanical is a vibe unlike anything else in Bentonville." — @bvcocktails', address: "713 SW A St, Bentonville, AR 72712",  icon: "🍹", bg: ["#2A6A3A","#0A3818"] },
             { wheel: "Gusano's",     name: "Gusano's Pizzeria",     desc: "Late-night bar bites & cold drinks in Rogers",     quote: '"Late-night bar vibes, cold drinks and great bites. Rogers knows how to have fun." — @gusanos_nwa', address: "Rogers, AR 72756",                    icon: "🍕", bg: ["#C43020","#800808"] },
         ]
     },
@@ -568,9 +606,9 @@ const categories = [
             { wheel: "Wu Zhao",      name: "Wu Zhao",               desc: "Chinese dim sum & sushi in downtown Bentonville",  quote: '"The dim sum spread is extraordinary — every dish is a little work of art." — @wuzhao_bv',          address: "215 NW A St, Bentonville, AR 72712",    icon: "🥟", bg: ["#8A3030","#4A0808"] },
             { wheel: "ArkanSeoul",   name: "ArkanSeoul Korean",     desc: "Korean fried chicken & street food done right",    quote: '"The Korean fried chicken is shockingly good. NWA needed this spot badly." — @arkanseoul',          address: "1335 S Main St, Bentonville, AR 72712",  icon: "🍗", bg: ["#C43A20","#7A0800"] },
             { wheel: "Pho 85",       name: "Pho 85 Noodle House",   desc: "Authentic Vietnamese pho & bánh mì near Walmart", quote: '"Best pho in NWA, hands down. The broth is rich, complex and absolutely perfect." — @pho85fan',     address: "1140 N Walton Blvd, Bentonville, AR 72712", icon: "🍜", bg: ["#5A8A3A","#1A4A08"] },
-            { wheel: "Blu Fish",     name: "Blu Fish House",        desc: "Sushi & raw bar with creative rolls & fresh catch", quote: '"Creative rolls, amazing raw bar, and the freshest fish in all of Bentonville." — @blufishbv',     address: "607 SE 5th St, Bentonville, AR 72712",   icon: "🐟", bg: ["#1A5A8A","#083050"] },
+            { wheel: "Khana",        name: "Khana Indian Grill",    desc: "Modern Indian rolls, rice dishes & chaat",        quote: '"Modern Indian done right — the khati rolls and chaat are absolutely addictive." — @indianfoodnwa',  address: "2101 N College Ave, Fayetteville, AR 72703", icon: "🍛", bg: ["#C45830","#7A1808"] },
             { wheel: "Thai Basil",   name: "Thai Basil",            desc: "Classic Thai curries, pad thai & noodle bowls",   quote: '"The green curry and pad thai are both absolutely perfect. My weekly go-to." — @thaibasilbv',     address: "Bentonville, AR 72712",                  icon: "🌶️", bg: ["#6A9A20","#2A5000"] },
-            { wheel: "House 1830",   name: "House 1830",            desc: "Vietnamese, Lao & Thai fusion in downtown Rogers", quote: '"Vietnamese, Lao and Thai all under one roof — every dish is fresh and vibrant." — @house1830',    address: "106 W Elm St #102, Rogers, AR 72756",    icon: "🍲", bg: ["#8A5A1A","#4A2800"] },
+            { wheel: "Kirpa",        name: "Kirpa Indian Cuisine",  desc: "Authentic Indian street food with bold spices",   quote: '"The tikka masala and chicken 65 are incredible. Best Indian food in Bentonville." — @nwaindianfood', address: "1100 SE 14th St, Bentonville, AR 72712",  icon: "🍛", bg: ["#C46830","#7A2808"] },
             { wheel: "Saiwok",       name: "Saiwok Vietnamese",     desc: "Vietnamese street food — fresh, fast & flavorful", quote: '"Vietnamese street food done perfectly. The bun bowls are bright, fresh and addictive." — @saiwok', address: "2882 W Walnut St, Rogers, AR 72756",     icon: "🍜", bg: ["#C4703A","#7A2808"] },
             { wheel: "Sushi House",  name: "Sushi House",           desc: "Neighborhood sushi spot beloved by Bentonville locals", quote: '"Consistent, fresh and always reliable. Our neighborhood sushi spot for years." — @sushihouse_bv', address: "Bentonville, AR 72712",               icon: "🍱", bg: ["#3A5A8A","#0A1A4A"] },
         ]
@@ -588,7 +626,7 @@ const categories = [
             { wheel: "Oven & Tap",   name: "Oven & Tap",            desc: "Lively square-side patio with wood-fired pizza",     quote: '"Square-side patio with wood-fired pizza smells in the air. Absolute heaven." — @bvpizzalover', address: "208 SW A St, Bentonville, AR 72712",      icon: "🍕", bg: ["#C46030","#7A2808"] },
             { wheel: "Merritt's",    name: "Merritt's Bakehouse",   desc: "Courtyard seating & coffee among the trees",         quote: '"Courtyard seating, coffee among the trees. My perfect Saturday morning." — @merritts_fan',     address: "3702 SE J St, Bentonville, AR 72712",     icon: "☕", bg: ["#C4884A","#7A4010"] },
             { wheel: "Kroft",        name: "Kroft",                 desc: "Fresh bowls & juices with bright outdoor seating",   quote: '"Fresh bowls and juices with the brightest outdoor seating. Best healthy lunch!" — @kroftnwa',   address: "306 SW A St, Bentonville, AR 72712",      icon: "🥗", bg: ["#7AAA60","#3A6830"] },
-            { wheel: "Crepes Pltte", name: "Crêpes Paulette",       desc: "French crêpes with courtyard seating outdoors",       quote: '"Outdoor courtyard, fresh crêpes and coffee. The most charming patio in BV." — @crepespaulette', address: "100 SW 8th St, Bentonville, AR 72712",     icon: "🥞", bg: ["#C4A060","#7A6020"] },
+            { wheel: "Field Notes",  name: "Field Notes",           desc: "All-day café with pastries, coffee, wine & patio",   quote: '"Coffee in the morning, wine in the evening and live music on the patio. Field Notes is perfect." — @fieldnotesbv', address: "200 E Central Ave, Bentonville, AR 72712",  icon: "☕", bg: ["#6A8A4A","#2A4818"] },
         ]
     },
     {
@@ -604,7 +642,7 @@ const categories = [
             { wheel: "Kin",          name: "Kin",                   desc: "Trendy Asian fusion with a stylish intimate vibe",    quote: '"Trendy, stylish and the food is incredible. Perfect for a cool, fun first date." — @kinfan',      address: "104 SE A St, Bentonville, AR 72712",  icon: "🥢", bg: ["#2A8A8A","#084848"] },
             { wheel: "Table Mesa",   name: "Table Mesa",            desc: "Lively Latin atmosphere, great for a fun date",       quote: '"Lively Latin atmosphere — fun, flirty and the cocktails flow just right." — @tablemesabv',       address: "102 NE A St, Bentonville, AR 72712",  icon: "🌮", bg: ["#D4603A","#8B2808"] },
             { wheel: "Lady Slipper", name: "The Lady Slipper",      desc: "Chandelier cocktail lounge — intimate & artistic",    quote: '"Chandelier-lit, art-filled and the most romantic bar in all of Bentonville." — @ladyslipper',     address: "138 SW 2nd St, Bentonville, AR 72712", icon: "🍸", bg: ["#7A4A8A","#3A1858"] },
-            { wheel: "Bear State",   name: "Bear State Coffee",     desc: "Cozy coffee shop — ideal for a casual afternoon date",quote: '"Afternoon coffee date in the coziest space. My favorite first date spot in BV." — @bearstate',   address: "1001 SE 8th St, Bentonville, AR 72712",icon: "☕", bg: ["#C4904A","#7A5020"] },
+            { wheel: "Mezzaluna",    name: "Mezzaluna Pasteria",    desc: "House-made pasta & mozzarella bar — perfect for date night", quote: '"Hand-rolled pasta and mozzarella bar — one of the most romantic dinners in downtown Bentonville." — @mezzaluna_bv', address: "215 NW A St, Bentonville, AR 72712", icon: "🍝", bg: ["#C4703A","#7A3010"] },
         ]
     },
     {
@@ -614,22 +652,38 @@ const categories = [
             { wheel: "Peddlar's",    name: "Peddlar's Pub",         desc: "Quick pints & pub snacks near the 8th Street Trail", quote: '"Quick pints and great pub snacks near the trail. Always hits the spot." — @bvbike',           address: "Bentonville, AR 72712",               icon: "🍺", bg: ["#5A7A9A","#1A3860"] },
             { wheel: "Tacos 4 Life", name: "Tacos 4 Life",          desc: "Fast, fresh tacos that give back to the community",   quote: '"Fast, fresh tacos that give back — cannot think of a better quick lunch." — @t4l_fan',       address: "1204 SE Walton Blvd, Bentonville, AR",icon: "❤️", bg: ["#CC4A6A","#882040"] },
             { wheel: "Fuzzy's",      name: "Fuzzy's Taco Shop",     desc: "Queso, tacos & margaritas — easy and always good",    quote: '"Queso, tacos and margaritas — easy and always reliably great. Never misses." — @fuzzyfan',   address: "2001 SE Walton Blvd, Bentonville, AR",icon: "🧀", bg: ["#D4903A","#8B5000"] },
-            { wheel: "8th St Taco",  name: "8th Street Taco",       desc: "Grab-and-go street tacos with bold fresh flavors",    quote: '"Grab-and-go street tacos with bold fresh flavors. Perfect lunch run." — @streettaconwa',     address: "800 SE 8th St, Bentonville, AR 72712",icon: "🌮", bg: ["#D48030","#8B4400"] },
+            { wheel: "Sr. Shreddys", name: "Señor Shreddy's",        desc: "Fast Mexican street food — tacos, bowls & more",      quote: '"Quick, fresh and packed with flavor. My go-to lunch spot in Bentonville." — @streettaconwa', address: "901 SW 14th St, Bentonville, AR 72712",icon: "🌮", bg: ["#D48030","#8B4400"] },
             { wheel: "Yeyo's",       name: "Yeyo's",                desc: "Fast casual Mexican with made-to-order freshness",    quote: '"Made-to-order freshness at fast casual speed. Bentonville does it right." — @yeyosbv',       address: "300 SW A St, Bentonville, AR 72712",  icon: "🫔", bg: ["#6AAA40","#2A6008"] },
             { wheel: "Taco Mundo",   name: "Taco Mundo",            desc: "Street-style tacos & bold salsas, ready in minutes", quote: '"Street tacos ready in minutes with the boldest salsas in Bentonville." — @tacomundo',        address: "Bentonville, AR 72712",               icon: "🌶️", bg: ["#C83A20","#7A1000"] },
-            { wheel: "Kroft",        name: "Kroft",                 desc: "Healthy bowls, toasts & açaí — fast & fresh",        quote: '"Healthy bowls, toasts and açaí — fast, fresh and you feel great after." — @kroftnwa',       address: "306 SW A St, Bentonville, AR 72712",  icon: "🥗", bg: ["#7AAA60","#3A6830"] },
+            { wheel: "Field Notes",  name: "Field Notes",           desc: "All-day café — pastries, coffee & quick bites",      quote: '"Fresh pastries, great coffee and out the door. Field Notes is the perfect quick stop." — @fieldnotesbv', address: "200 E Central Ave, Bentonville, AR 72712", icon: "☕", bg: ["#6A8A4A","#2A4818"] },
             { wheel: "Bear State",   name: "Bear State Coffee",     desc: "Quick coffee, pastry & out the door",                quote: '"Quick coffee, grab a pastry and out the door. The perfect morning routine." — @bearstate',    address: "1001 SE 8th St, Bentonville, AR 72712",icon: "☕", bg: ["#C4904A","#7A5020"] },
             { wheel: "Slim Chicken", name: "Slim Chickens",         desc: "Crispy tenders fast — dipping sauces are the move",  quote: '"Crispy tenders fast — the dipping sauces are genuinely the best move here." — @slimfan',    address: "1500 SE Walton Blvd, Bentonville, AR",icon: "🍗", bg: ["#D4803A","#8A4800"] },
-            { wheel: "US Pizza",     name: "US Pizza",              desc: "Local Arkansas classic — hot pizza, fast service",   quote: '"Classic NWA pizza — hot, fast and always hits. A true Arkansas staple." — @uspizza',         address: "2200 SE Walton Blvd, Bentonville, AR",icon: "🍕", bg: ["#C83020","#800808"] },
+            { wheel: "Witching Hour",name: "The Witching Hour",     desc: "Horror-themed food trailer with Bentonville's best burgers", quote: '"Quick, creative and absolutely delicious. The Witching Hour burger is a Bentonville legend." — @bvburger', address: "704 SW A St, Bentonville, AR 72712", icon: "🍔", bg: ["#2A1A3A","#0A0818"] },
         ]
     },
 ];
 
-// ── WHEEL SEGMENT COLORS (warm, work on light background) ─────────────────
+// ── CATEGORY PHOTOS ───────────────────────────────────────────────────────
+const CATEGORY_PHOTOS = {
+    "Tacos & Latin":   "https://images.unsplash.com/photo-1565299585323-38d6b0865b47?w=600&q=80&fit=crop&auto=format",
+    "Fine Dining":     "https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=600&q=80&fit=crop&auto=format",
+    "Burgers & Brews": "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=600&q=80&fit=crop&auto=format",
+    "Modern & Fusion": "https://images.unsplash.com/photo-1579871494447-9811cf80d66c?w=600&q=80&fit=crop&auto=format",
+    "BBQ & Southern":  "https://images.unsplash.com/photo-1529193591184-b1d58069ecdd?w=600&q=80&fit=crop&auto=format",
+    "Pizza & Bites":   "https://images.unsplash.com/photo-1513104890138-7c749659a591?w=600&q=80&fit=crop&auto=format",
+    "Italian Cuisine": "https://images.unsplash.com/photo-1555949258-eb67b1ef0ceb?w=600&q=80&fit=crop&auto=format",
+    "Cocktail Hour":   "https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?w=600&q=80&fit=crop&auto=format",
+    "Asian Cuisine":   "https://images.unsplash.com/photo-1569050467447-ce54b3bbc37d?w=600&q=80&fit=crop&auto=format",
+    "Outdoor & Patio": "https://images.unsplash.com/photo-1559329007-40df8a9345d8?w=600&q=80&fit=crop&auto=format",
+    "Date Night":      "https://images.unsplash.com/photo-1551218808-94e220e084d2?w=600&q=80&fit=crop&auto=format",
+    "Quick & Casual":  "https://images.unsplash.com/photo-1551782450-a2132b4ba21d?w=600&q=80&fit=crop&auto=format",
+};
+
+// ── WHEEL SEGMENT COLORS (modern hip) ────────────────────────────────────
 const WHEEL_COLORS = [
-    '#C4537A','#A84890','#D4608A','#9A5098',
-    '#B84878','#C86898','#8A4888','#D05888',
-    '#A05898','#CC4880','#904880','#B85888',
+    '#FF006E','#FF7900','#FFD500','#06D6A0',
+    '#3A86FF','#8338EC','#FF4D6D','#FB5607',
+    '#4CC9F0','#7209B7','#FFBE0B','#3F37C9',
 ];
 
 // ── BUILD CATEGORY CARDS ──────────────────────────────────────────────────
@@ -637,11 +691,29 @@ const grid = document.getElementById('categoryGrid');
 categories.forEach((cat, i) => {
     const card = document.createElement('div');
     card.className = 'food-card';
-    card.innerHTML = `
-        <div class="food-emoji">${cat.emoji}</div>
+
+    const photoUrl = CATEGORY_PHOTOS[cat.name];
+    if (photoUrl) {
+        const img = document.createElement('img');
+        img.className = 'food-card-bg';
+        img.src = photoUrl;
+        img.alt = cat.name;
+        img.loading = 'lazy';
+        card.appendChild(img);
+    }
+
+    const overlay = document.createElement('div');
+    overlay.className = 'food-card-overlay';
+    card.appendChild(overlay);
+
+    const content = document.createElement('div');
+    content.className = 'food-card-content';
+    content.innerHTML = `
         <div class="food-name">${cat.name}</div>
         <div class="food-count">${cat.restaurants.length} spots</div>
     `;
+    card.appendChild(content);
+
     card.addEventListener('click', () => goToWheel(i));
     grid.appendChild(card);
 });
@@ -650,7 +722,7 @@ categories.forEach((cat, i) => {
 const canvas = document.getElementById('wheel');
 const ctx    = canvas.getContext('2d');
 const dpr    = window.devicePixelRatio || 1;
-const DS     = Math.min(290, window.innerWidth * 0.84);
+const DS     = Math.min(350, window.innerWidth * 0.92);
 
 canvas.style.width  = DS + 'px';
 canvas.style.height = DS + 'px';
@@ -677,66 +749,85 @@ function drawWheel() {
         const s = angle + i * arc;
         const e = s + arc;
 
-        // Segment fill
         ctx.beginPath();
         ctx.moveTo(cx, cy);
         ctx.arc(cx, cy, R, s, e);
         ctx.closePath();
         ctx.fillStyle = WHEEL_COLORS[i % WHEEL_COLORS.length];
         ctx.fill();
-        ctx.strokeStyle = '#FDF6F8';
+        ctx.strokeStyle = 'rgba(255,255,255,0.35)';
         ctx.lineWidth   = 2;
         ctx.stroke();
 
-        // Label — drawn along the segment, starting from center outward
-        const mid      = s + arc / 2;
-        const label    = spots[i].wheel || spots[i].name;
-        const textR    = R * 0.62; // place text at 62% of radius
-        const fontSize = N <= 5 ? 12 : 10;
+        const mid   = s + arc / 2;
+        const label = spots[i].wheel || spots[i].name;
+        const textR = R * 0.62;
 
-        ctx.save();
-        ctx.translate(cx + textR * Math.cos(mid), cy + textR * Math.sin(mid));
-        ctx.rotate(mid + Math.PI / 2);   // rotate to be tangent to arc
-        ctx.textAlign  = 'center';
-        ctx.textBaseline = 'middle';
-        ctx.fillStyle  = '#FFF8F0';
-        ctx.font       = `700 ${fontSize}px 'Helvetica Neue', sans-serif`;
-        ctx.shadowColor = 'rgba(0,0,0,0.45)';
-        ctx.shadowBlur  = 3;
-        // Draw word-wrapped text (max 2 lines)
-        const words    = label.split(' ');
-        if (words.length === 1 || label.length <= 9) {
-            ctx.fillText(label, 0, 0);
+        // Max width = 80% of the chord at textR so text stays inside segment
+        const maxW  = 2 * textR * Math.sin(arc / 2) * 0.80;
+
+        // Split into up to 2 lines
+        const words = label.split(' ');
+        let lines;
+        if (words.length === 1 || label.length <= 7) {
+            lines = [label];
         } else {
-            // Try to split into 2 lines at the midpoint
             const mid2 = Math.ceil(words.length / 2);
-            const line1 = words.slice(0, mid2).join(' ');
-            const line2 = words.slice(mid2).join(' ');
-            const lh    = fontSize + 2;
-            ctx.fillText(line1, 0, -lh / 2);
-            ctx.fillText(line2, 0,  lh / 2);
+            lines = [words.slice(0, mid2).join(' '), words.slice(mid2).join(' ')];
+        }
+
+        // Clip to this segment so nothing bleeds into neighbours
+        ctx.save();
+        ctx.beginPath();
+        ctx.moveTo(cx, cy);
+        ctx.arc(cx, cy, R - 2, s, e);
+        ctx.closePath();
+        ctx.clip();
+
+        ctx.translate(cx + textR * Math.cos(mid), cy + textR * Math.sin(mid));
+        ctx.textAlign    = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillStyle    = '#fff';
+        ctx.shadowColor  = 'rgba(0,0,0,0.80)';
+        ctx.shadowBlur   = 5;
+
+        // Auto-shrink font until all lines fit within maxW
+        let fontSize = N <= 5 ? 16 : 13;
+        for (let sz = fontSize; sz >= 7; sz--) {
+            ctx.font = `800 ${sz}px 'Helvetica Neue', sans-serif`;
+            const widest = Math.max(...lines.map(l => ctx.measureText(l).width));
+            if (widest <= maxW) { fontSize = sz; break; }
+        }
+        ctx.font = `800 ${fontSize}px 'Helvetica Neue', sans-serif`;
+
+        if (lines.length === 1) {
+            ctx.fillText(lines[0], 0, 0);
+        } else {
+            const lh = fontSize + 2;
+            ctx.fillText(lines[0], 0, -lh / 2);
+            ctx.fillText(lines[1], 0,  lh / 2);
         }
         ctx.restore();
     }
 
-    // Thin gold dividers
+    // Dividers
     for (let i = 0; i < N; i++) {
         const a = angle + i * (2 * Math.PI / N);
         ctx.beginPath();
         ctx.moveTo(cx, cy);
         ctx.lineTo(cx + R * Math.cos(a), cy + R * Math.sin(a));
-        ctx.strokeStyle = 'rgba(255,248,240,0.5)';
-        ctx.lineWidth   = 1;
+        ctx.strokeStyle = 'rgba(255,255,255,0.4)';
+        ctx.lineWidth   = 1.5;
         ctx.stroke();
     }
 
     // Center circle
     ctx.beginPath();
-    ctx.arc(cx, cy, 30, 0, 2 * Math.PI);
-    ctx.fillStyle = '#FDF6F8';
+    ctx.arc(cx, cy, 32, 0, 2 * Math.PI);
+    ctx.fillStyle   = '#FDF6F8';
     ctx.fill();
     ctx.strokeStyle = '#C4688A';
-    ctx.lineWidth   = 2;
+    ctx.lineWidth   = 2.5;
     ctx.stroke();
 }
 
@@ -752,7 +843,6 @@ function getWinner() {
 function spin() {
     if (spinning) return;
     spinning = true;
-    hideResult();
 
     const total    = ((4 + Math.floor(Math.random() * 3)) * 360 + Math.random() * 360) * Math.PI / 180;
     const duration = 3500 + Math.random() * 1200;
@@ -771,45 +861,88 @@ function spin() {
     });
 }
 
-// ── RESULT ───────────────────────────────────────────────────────────────
-const SHOW_IDS = ['photoCard','resultLabel','resultName','resultDesc','resultQuote','resultAddress','spinAgain'];
+// ── CONFETTI ──────────────────────────────────────────────────────────────
+function launchConfetti() {
+    const canvas = document.getElementById('confettiCanvas');
+    const card   = document.getElementById('modalCard');
+    canvas.width  = card.offsetWidth;
+    canvas.height = card.offsetHeight;
+    const ctx = canvas.getContext('2d');
 
-function hideResult() {
-    SHOW_IDS.forEach(id => document.getElementById(id).classList.remove('show'));
+    const colors = ['#E8294A','#FF69B4','#FFD700','#C4527A','#9B59B6','#FF1493','#FFA07A','#00CED1','#FFD700'];
+    const pieces = Array.from({ length: 100 }, () => ({
+        x:      Math.random() * canvas.width,
+        y:      -12 - Math.random() * 80,
+        w:      6 + Math.random() * 9,
+        h:      3 + Math.random() * 5,
+        color:  colors[Math.floor(Math.random() * colors.length)],
+        rot:    Math.random() * Math.PI * 2,
+        rotSpd: (Math.random() - 0.5) * 0.20,
+        vx:     (Math.random() - 0.5) * 3.5,
+        vy:     2.5 + Math.random() * 3,
+        alpha:  1,
+    }));
+
+    let frame = 0;
+    const draw = () => {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        let any = false;
+        for (const p of pieces) {
+            p.x   += p.vx;
+            p.y   += p.vy;
+            p.rot += p.rotSpd;
+            if (frame > 55) p.alpha -= 0.013;
+            if (p.y < canvas.height + 20 && p.alpha > 0) {
+                any = true;
+                ctx.save();
+                ctx.globalAlpha = Math.max(0, p.alpha);
+                ctx.translate(p.x, p.y);
+                ctx.rotate(p.rot);
+                ctx.fillStyle = p.color;
+                ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+                ctx.restore();
+            }
+        }
+        frame++;
+        if (any) requestAnimationFrame(draw);
+    };
+    draw();
 }
 
+// ── SHOW RESULT (modal) ───────────────────────────────────────────────────
 function showResult(r) {
-    const card = document.getElementById('photoCard');
-    card.innerHTML = '';
+    document.getElementById('modalName').textContent  = r.name;
+    document.getElementById('modalDesc').textContent  = r.desc;
+    document.getElementById('modalQuote').textContent = r.quote || '';
 
-    if (r.photo) {
-        const img = document.createElement('img');
-        img.src = r.photo;
-        img.alt = r.name;
-        card.appendChild(img);
-        const overlay = document.createElement('div');
-        overlay.className = 'photo-card-overlay';
-        card.appendChild(overlay);
-        card.style.background = 'none';
-        card.style.fontSize   = '';
-    } else {
-        card.style.background = `linear-gradient(160deg, ${r.bg[0]}, ${r.bg[1]})`;
-        card.style.fontSize   = '70px';
-        card.textContent      = r.icon || '🍽️';
-    }
+    const googleUrl = 'https://maps.google.com/?q=' + encodeURIComponent(r.name + ' ' + r.address);
+    const appleUrl  = 'https://maps.apple.com/?q='  + encodeURIComponent(r.name + ' ' + r.address);
+    document.getElementById('modalAddressLink').textContent = r.address;
+    document.getElementById('modalAddressLink').href        = googleUrl;
+    document.getElementById('modalGoBtn').href              = appleUrl;
 
-    document.getElementById('resultName').textContent = r.name;
-    document.getElementById('resultDesc').textContent = r.desc;
-    document.getElementById('resultQuote').textContent = r.quote || '';
+    // Scroll modal card back to top in case of a re-spin
+    document.getElementById('modalCard').scrollTop = 0;
 
-    const link = document.getElementById('addressLink');
-    link.textContent = r.address;
-    link.href = 'https://maps.google.com/?q=' + encodeURIComponent(r.name + ' ' + r.address);
+    document.getElementById('resultModal').classList.remove('hidden');
 
-    requestAnimationFrame(() => {
-        SHOW_IDS.forEach(id => document.getElementById(id).classList.add('show'));
-    });
+    // Kick off confetti after one paint so canvas dimensions are settled
+    requestAnimationFrame(() => requestAnimationFrame(launchConfetti));
 }
+
+// ── MODAL CONTROLS ────────────────────────────────────────────────────────
+document.getElementById('modalClose').addEventListener('click', () => {
+    document.getElementById('resultModal').classList.add('hidden');
+});
+document.getElementById('modalSpinAgain').addEventListener('click', () => {
+    document.getElementById('resultModal').classList.add('hidden');
+    spin();
+});
+// Tap the backdrop to dismiss
+document.getElementById('resultModal').addEventListener('click', e => {
+    if (e.target === document.getElementById('resultModal'))
+        document.getElementById('resultModal').classList.add('hidden');
+});
 
 // ── TRANSITIONS ───────────────────────────────────────────────────────────
 function transition(hideEl, showEl, done) {
@@ -835,7 +968,6 @@ function goToWheel(index) {
     const cat = categories[index];
     spots = cat.restaurants;
     angle = 0;
-    hideResult();
     document.getElementById('categoryBadge').textContent = cat.emoji + '  ' + cat.name;
     transition(
         document.getElementById('categoryScreen'),
@@ -852,7 +984,6 @@ document.getElementById('backBtn').addEventListener('click', () => {
 });
 
 document.getElementById('spinBtn').addEventListener('click', spin);
-document.getElementById('spinAgain').addEventListener('click', spin);
 </script>
 </body>
 </html>
